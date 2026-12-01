@@ -33,8 +33,14 @@ a{color:var(--acc2)}
 /* hero */
 .hero{background:var(--deep);color:#f2f7f6}
 .hero .small{color:#a9c7c5}
-.org{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:#cfe3e1;margin-bottom:22px}
-.org b{color:#fff}
+.org{display:inline-grid;grid-template-columns:auto auto auto;align-items:center;gap:6px 20px;margin-bottom:24px;padding:12px 18px;border:1px solid #2f6a69;border-radius:8px;background:rgba(255,255,255,.04)}
+.org div{display:flex;flex-direction:column;line-height:1.3}
+.org small{font-size:12px;color:#9fc3c1;font-weight:500}
+.org b{color:#fff;font-size:15px;font-weight:700}
+.org div span{font-size:13px;color:#cfe3e1}
+.org i{width:28px;height:2px;background:var(--acc);position:relative}
+.org i::after{content:"";position:absolute;right:-1px;top:-4px;border:5px solid transparent;border-left:7px solid var(--acc);border-right:0}
+@media(max-width:600px){.org{display:grid;grid-template-columns:minmax(0,1fr);width:100%;gap:10px;padding:12px 14px}.org i{width:2px;height:16px;margin-left:6px}.org i::after{right:-4px;top:auto;bottom:-6px;border:5px solid transparent;border-top:7px solid var(--acc);border-bottom:0}}
 .tag{display:inline-block;background:var(--acc);color:#1b1206;font-weight:700;font-size:13px;padding:4px 10px;border-radius:4px;margin-bottom:14px}
 .hero p.lead{font-size:17px;color:#d6e8e6;margin-top:14px}
 .kpi{display:flex;flex-wrap:wrap;gap:1px;background:#2a5a5a;margin-top:30px;border-radius:8px;overflow:hidden}
@@ -147,7 +153,7 @@ img{max-width:100%}
 </div>
 <header class="hero band">
  <div class="wrap">
-  <div class="org"><span><b>Program Studi Matematika</b> · Institut Teknologi Kalimantan</span><span>untuk <b>Dinas Lingkungan Hidup Kota Balikpapan</b></span></div>
+  <div class="org" aria-label="Dari Program Studi Matematika ITK untuk DLH Kota Balikpapan"><div><small>Disusun oleh</small><b>Program Studi Matematika</b><span>Institut Teknologi Kalimantan</span></div><i aria-hidden="true"></i><div><small>Diserahkan kepada</small><b>Dinas Lingkungan Hidup</b><span>Kota Balikpapan</span></div></div><br>
   <span class="tag">Produk kebijakan &amp; rekomendasi</span>
   <h1>914 m³ sampah harian dapat diangkut dalam 163 ritase dengan 38 dump truck dari 8 depot</h1>
   <p class="lead">Hasil optimasi rute pengangkutan sampah dari 310 TPS menuju TPA Manggar menggunakan model <i>Multi Depot Vehicle Routing Problem</i> (MDVRP) dengan Google OR-Tools. Halaman ini merangkum hasilnya sebagai bahan pertimbangan alokasi armada, penjadwalan sopir, dan perencanaan anggaran BBM.</p>
