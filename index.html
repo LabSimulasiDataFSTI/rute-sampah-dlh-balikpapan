@@ -37,11 +37,11 @@ a{color:var(--acc2)}
 .org b{color:#fff}
 .tag{display:inline-block;background:var(--acc);color:#1b1206;font-weight:700;font-size:13px;padding:4px 10px;border-radius:4px;margin-bottom:14px}
 .hero p.lead{font-size:17px;color:#d6e8e6;margin-top:14px}
-.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr));gap:1px;background:#2a5a5a;margin-top:30px;border-radius:8px;overflow:hidden}
-.kpi div{background:#11494a;padding:16px 18px}
+.kpi{display:flex;flex-wrap:wrap;gap:1px;background:#2a5a5a;margin-top:30px;border-radius:8px;overflow:hidden}
+.kpi div{background:#11494a;padding:16px 18px;flex:1 1 180px}
 .kpi b{display:block;font-size:clamp(24px,3vw,32px);font-weight:800;color:#fff;white-space:nowrap}
 .kpi span{font-size:13px;color:#b9d4d2}
-nav.scroll{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg)}
+nav.scroll{display:flex;gap:6px;overflow-x:auto;padding:10px max(calc(5vw - 14px),2px,calc((100% - 1240px)/2 - 14px));border-bottom:1px solid var(--line);background:var(--bg)}
 nav.scroll a{flex:none;text-decoration:none;color:var(--ink);font-weight:600;font-size:14px;padding:10px 14px;border-radius:6px;min-height:44px;display:flex;align-items:center}
 nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--deep2)}
 @media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
@@ -106,6 +106,34 @@ tfoot td{font-weight:800;border-top:2px solid var(--ink)}
 footer{background:var(--deep);color:#cfe3e1;font-size:14px}
 footer b{color:#fff}
 @media(max-width:600px){table{font-size:13px}}
+
+/* responsif HP & tablet */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+img{max-width:100%}
+@media(max-width:760px){.kpi div{flex:1 1 40%;padding:12px 14px}.kpi b{font-size:22px}}
+@media(max-width:600px){
+ .logos{padding:10px 16px}
+ .logos .wrap{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;align-items:center;gap:10px}
+ .logos img{height:34px}
+ .partner{display:contents}.partner span{display:none}
+ .hero .actions .btn{flex:1 1 100%;justify-content:center}
+ .org{font-size:13px;margin-bottom:16px}
+ .res .row{flex-wrap:wrap;row-gap:2px}.res .row span:last-child{margin-left:auto}
+ .mapbox{height:420px}
+ .seg button{flex:1 1 auto}
+ .steps{grid-template-columns:minmax(0,1fr)}
+ #data .scroll{overflow:visible}
+ #tbl{font-size:14px}
+ #tbl thead{display:none}
+ #tbl tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+ #tbl td{border:0;padding:3px 0;white-space:normal;text-align:right;display:flex;flex-wrap:wrap;justify-content:space-between;column-gap:6px}
+ #tbl td::before{content:attr(data-l);color:var(--mute);font-weight:500;text-align:left}
+ #tbl td:first-child{grid-column:1/-1;font-weight:800;font-size:16px;padding-bottom:6px}
+ #tbl td:first-child::before{content:none}
+ #tbl tfoot tr{border-top:2px solid var(--ink)}
+ #tbl tfoot td{border:0}
+}
+@media(max-width:380px){.logos img{height:28px}#tbl{font-size:13px}}
 </style>
 </head>
 <body>
@@ -246,7 +274,6 @@ footer b{color:#fff}
   <p>310 titik TPS berwarna per depot, 8 depot, TPA Manggar, dan lintasan jalan OSRM, dengan pilihan lapisan per depot serta basemap dan citra satelit Esri. Klik tombol untuk membuka peta dalam layar penuh, atau jelajahi langsung di bawah.</p>
   <a class="btn" href="PETA_INTERAKTIF_ESRI_OSRM.html" target="_blank" rel="noopener">Buka peta interaktif di tab baru</a>
   <div class="mapbox"><iframe src="PETA_INTERAKTIF_ESRI_OSRM.html" title="Peta interaktif rute pengangkutan sampah Kota Balikpapan"></iframe></div>
-  <p class="small" style="margin-top:10px">Peta dan halaman ini harus berada dalam satu folder dengan nama berkas <code>PETA_INTERAKTIF_ESRI_OSRM.html</code>. Peta memerlukan koneksi internet untuk memuat basemap. Tabel rinci per ritase (nomor plat, sopir, urutan TPS) ada di <code>HASIL_OPTIMASI_OR_TOOLS_FAST.xlsx</code>; keduanya dihasilkan ulang dengan menjalankan notebook terlampir bila data berubah.</p>
  </div>
 </section>
 </main>
@@ -255,6 +282,7 @@ footer b{color:#fff}
  <div class="wrap">
   <p><b>Optimasi Rute Pengangkutan Sampah Menggunakan Model MDVRP di DLH Kota Balikpapan</b></p>
   <p>Disusun oleh Nisa Ayu Dilara (02231012) · Dosen pembimbing Dr. Moh. Januar Ismail Burhan, S.Si., M.Si. · Pembimbing lapangan Ninik Haryani, S.E.</p>
+  <p>Tim pembentuk kebijakan: <b>Dosen-dosen Program Studi Matematika</b></p>
   <p>Program Studi Matematika, Jurusan Sains dan Analitika Data, Fakultas Sains dan Teknologi Informasi, Institut Teknologi Kalimantan · 2026</p>
  </div>
 </footer>
@@ -291,9 +319,11 @@ drawLanes("rit");
 
 const tb=document.querySelector("#tbl tbody"),tf=document.querySelector("#tbl tfoot");
 const L0=liters(ETA);
-tb.innerHTML=D.map((d,i)=>`<tr><td>${d.n}</td><td>${d.rit}</td><td>${fmt(d.muat,1)}</td><td>${fmt(d.km,2)}</td><td>${fmt(L0[i],2)}</td><td>${rp(rb(L0[i]*BIO))}</td><td>${rp(rb(L0[i]*DEX))}</td></tr>`).join("");
+const LB=["Depot asal", "Ritase", "Muatan (m³)", "Jarak (km)", "BBM (liter)", "BioSolar (Rp/hari)", "Dexlite (Rp/hari)"];
+const row=cells=>"<tr>"+cells.map((c,j)=>`<td data-l="${LB[j]}">${c}</td>`).join("")+"</tr>";
+tb.innerHTML=D.map((d,i)=>row([d.n,d.rit,fmt(d.muat,1),fmt(d.km,2),fmt(L0[i],2),rp(rb(L0[i]*BIO)),rp(rb(L0[i]*DEX))])).join("");
 const sum=a=>a.reduce((s,x)=>s+x,0);
-tf.innerHTML=`<tr><td>Total</td><td>${sum(D.map(d=>d.rit))}</td><td>${fmt(sum(D.map(d=>d.muat)),1)}</td><td>${fmt(r2(sum(D.map(d=>d.km))),2)}</td><td>${fmt(r2(sum(L0)),2)}</td><td>${rp(sum(L0.map(l=>rb(l*BIO))))}</td><td>${rp(sum(L0.map(l=>rb(l*DEX))))}</td></tr>`;
+tf.innerHTML=row(["Total",sum(D.map(d=>d.rit)),fmt(sum(D.map(d=>d.muat)),1),fmt(r2(sum(D.map(d=>d.km))),2),fmt(r2(sum(L0)),2),rp(sum(L0.map(l=>rb(l*BIO)))),rp(sum(L0.map(l=>rb(l*DEX))))]);
 
 const $=id=>document.getElementById(id);
 const hInp=$("harga"),eInp=$("eta"),dInp=$("hari");
